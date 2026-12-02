@@ -1,15 +1,15 @@
 {
  "plugins": {
   "escaneos": {
-   "version": "1.11.0",
+   "version": "1.11.1",
    "min_app": "1.4.0",
    "nombre": "Análisis de modelos",
-   "url": "https://raw.githubusercontent.com/miriamlastra93/3d-ortholab-actualizaciones/main/escaneos-1.11.0.zip",
-   "sha256": "e145fd65d877c3c4d1070632cd5c4dfdde132c2814105ceca4549d90a39f4f9c",
-   "notas": "Caso de ejemplo anónimo para probar el análisis de modelos; recorrido guiado del módulo; texto de la lista más legible."
+   "url": "https://raw.githubusercontent.com/miriamlastra93/3d-ortholab-actualizaciones/main/escaneos-1.11.1.zip",
+   "sha256": "337415a8e3be330116e307275f5a5c2017f011a15e009f0b92c50b593f999ea1",
+   "notas": "Líneas mesiodistales correctas cuando falta un premolar; puntos de Bolton más fáciles de mover; líneas de Korkhaus, Spee y overjet/overbite pegadas a los dientes; botones de vista reordenados; informe con resumen «Lo más importante» e interpretación de cada análisis."
   }
  },
- "fecha": "2026-11-26",
+ "fecha": "2026-12-02",
  "app": {
   "version": "1.7.0",
   "url": "https://drive.usercontent.google.com/download?id=1vKVH44jy_XX2AWiT03dsd9TIoDYUqMnH&export=download&confirm=t",
