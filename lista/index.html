@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de espera · 3D OrthoLab Studio</title>
+<meta name="description" content="Aparta tu lugar en 3D OrthoLab Studio: cefalometría 2D con IA, análisis facial y análisis de modelos en tu computadora.">
+<meta property="og:title" content="Lista de espera · 3D OrthoLab Studio">
+<meta property="og:description" content="La beta es por invitación. Aparta tu lugar y te avisamos por WhatsApp cuando sea tu turno.">
+<meta property="og:image" content="https://descargas.3d-ortholab.com.mx/logo.png">
+<meta property="og:url" content="https://descargas.3d-ortholab.com.mx/lista/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b141b">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../icono.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --brand:#2bb3cc; --brand-ink:#7fd6e6; --brand-soft:#123a44; --navy:#d7e6ef;
+  --ink:#e6eef3; --muted:#9db0bf; --line:#253744; --bg:#0b141b; --card:#13222c;
+  --warn:#f0a070; --shadow:0 18px 50px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;font-size:18px;line-height:1.5}
+a{color:var(--brand-ink)}
+.franja{position:absolute;inset:0 0 auto 0;height:420px;z-index:0;
+  background:linear-gradient(180deg,rgba(11,20,27,0) 55%,var(--bg) 100%),
+    linear-gradient(135deg,#137f94 0%,#0f5f70 55%,#1c2b40 100%)}
+.franja::after{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.18) 1.5px,transparent 1.6px);background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 100%);mask-image:linear-gradient(90deg,transparent 35%,#000 100%)}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:40px 20px 56px}
+header{display:flex;align-items:center;gap:24px;color:#fff}
+.logo{width:112px;height:120px;border-radius:24px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.logo img{width:88px;height:auto}
+.pill{display:inline-block;font-family:Sora,sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);padding:4px 12px;border-radius:999px}
+h1{font-family:Sora,sans-serif;font-weight:800;font-size:44px;line-height:1.05;margin:10px 0 6px;letter-spacing:-.01em}
+.sub{font-size:20px;opacity:.92;max-width:620px}
+
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;margin-top:40px;align-items:start}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:28px}
+.card h2{font-family:Sora,sans-serif;font-weight:700;font-size:24px;color:var(--navy)}
+.card .lead{color:var(--muted);font-size:16px;margin:4px 0 20px}
+form{display:grid;gap:14px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-family:Sora,sans-serif;font-weight:600;font-size:14px;color:var(--navy);margin-bottom:6px}
+label small{font-family:"Source Sans 3",sans-serif;font-weight:400;color:var(--muted);font-size:13.5px}
+input[type=text],input[type=tel],input[type=email],select{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);
+  border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px;outline:none;transition:border-color .12s}
+input:focus,select:focus{border-color:var(--brand)}
+input::placeholder{color:#6f8494}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;font-family:"Source Sans 3",sans-serif;font-weight:600;font-size:15px;color:var(--ink);
+  border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;user-select:none;transition:all .12s}
+.chips input:checked + span{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-ink)}
+.chips input:focus-visible + span{outline:2px solid var(--navy);outline-offset:2px}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-family:Sora,sans-serif;font-weight:700;font-size:18px;
+  padding:16px 20px;border-radius:16px;min-height:56px;transition:transform .12s ease,filter .12s ease;margin-top:4px}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.btn[disabled]{background:var(--line);color:var(--muted);cursor:default;transform:none;filter:none}
+.fino{color:var(--muted);font-size:14.5px;text-align:center}
+.error{display:none;background:#3a2418;color:var(--warn);border-radius:12px;padding:10px 14px;font-size:15.5px}
+.error.si{display:block}
+
+.listo{display:none;text-align:center;padding:18px 6px}
+.listo .ok{width:64px;height:64px;border-radius:20px;background:var(--brand-soft);display:grid;place-items:center;margin:0 auto 14px}
+.listo .ok svg{width:34px;height:34px;stroke:var(--brand-ink);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.listo h2{margin-bottom:6px}
+.listo p{color:var(--muted);font-size:17px;max-width:420px;margin:0 auto}
+.listo .compartir{display:inline-flex;margin-top:18px;font:inherit;font-weight:700;color:var(--brand-ink);background:var(--brand-soft);border:0;border-radius:12px;padding:10px 16px;cursor:pointer}
+.card.hecho form,.card.hecho .encabezado{display:none}
+.card.hecho .listo{display:block}
+
+.ventajas{display:grid;gap:12px}
+.ventaja{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+.ventaja .ico{width:42px;height:42px;border-radius:13px;background:var(--brand-soft);display:grid;place-items:center;flex:none}
+.ventaja svg{width:22px;height:22px;stroke:var(--brand-ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ventaja b{display:block;font-family:Sora,sans-serif;font-weight:700;font-size:16px;color:var(--navy)}
+.ventaja span{font-size:15.5px;color:var(--muted)}
+
+section{margin-top:48px}
+section > h3{font-family:Sora,sans-serif;font-weight:700;font-size:26px;color:var(--navy);margin-bottom:6px}
+section > p.lead{color:var(--muted);margin-bottom:18px}
+.modulos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mod{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.mod figure{background:#2a2e37;aspect-ratio:595/460;overflow:hidden}
+.mod img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
+.mod .txt{padding:16px 18px 20px}
+.mod h4{font-family:Sora,sans-serif;font-weight:700;font-size:18px;color:var(--navy);margin-bottom:4px}
+.mod p{font-size:15.5px;color:var(--muted)}
+.mas{margin-top:18px;text-align:center}
+.mas span{display:inline-block;font-family:Sora,sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--brand-ink);background:var(--brand-soft);border:1px solid var(--line);padding:8px 18px;border-radius:999px}
+
+footer{margin-top:56px;text-align:center;color:var(--muted);font-size:15px}
+footer .priv{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:8px 16px;box-shadow:var(--shadow);margin-bottom:14px;color:var(--ink)}
+footer .priv svg{width:18px;height:18px;stroke:var(--brand);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+@media (max-width:760px){
+  .franja{height:360px}
+  .wrap{padding:28px 16px 40px}
+  header{gap:16px;align-items:flex-start}
+  .logo{width:76px;height:82px;border-radius:18px}
+  .logo img{width:60px}
+  h1{font-size:30px}
+  .sub{font-size:17px}
+  .grid,.modulos,.dos{grid-template-columns:1fr}
+  .grid{margin-top:30px}
+  .card{padding:22px}
+}
+</style>
+</head>
+<body>
+<div class="franja" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <div class="logo"><img src="../logo.png" alt="3D OrthoLab Studio"></div>
+    <div>
+      <span class="pill">Lista de espera</span>
+      <h1>Aparta tu lugar en 3D OrthoLab Studio</h1>
+      <p class="sub">La beta es por invitación y abrimos lugares poco a poco. Déjanos tus datos y te avisamos cuando sea tu turno.</p>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card" id="tarjeta">
+      <div class="encabezado">
+        <h2>Apúntate</h2>
+        <p class="lead">Toma menos de un minuto.</p>
+      </div>
+      <form id="forma" novalidate>
+        <div>
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+        </div>
+        <div class="dos">
+          <div>
+            <label for="whatsapp">WhatsApp</label>
+            <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" required>
+          </div>
+          <div>
+            <label for="correo">Correo</label>
+            <input type="email" id="correo" name="correo" autocomplete="email" inputmode="email" required>
+          </div>
+        </div>
+        <div class="dos">
+          <div>
+            <label for="ciudad">Ciudad</label>
+            <input type="text" id="ciudad" name="ciudad" autocomplete="address-level2">
+          </div>
+          <div>
+            <label for="perfil">Eres…</label>
+            <select id="perfil" name="perfil">
+              <option value="">Elige una opción</option>
+              <option>Ortodoncista</option>
+              <option>Odontólogo general</option>
+              <option>Otra especialidad</option>
+              <option>Estudiante de posgrado</option>
+              <option>Laboratorio dental</option>
+            </select>
+          </div>
+        </div>
+        <div class="dos">
+          <div>
+            <label for="computadora">Tu computadora</label>
+            <select id="computadora" name="computadora">
+              <option value="">Elige una opción</option>
+              <option>Windows</option>
+              <option>Mac</option>
+              <option>Aún no sé</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label>¿Qué te interesa más? <small>(puedes elegir varias)</small></label>
+          <div class="chips">
+            <label><input type="checkbox" name="intereses" value="Cefalometría 2D"><span>Cefalometría 2D</span></label>
+            <label><input type="checkbox" name="intereses" value="Análisis facial"><span>Análisis facial</span></label>
+            <label><input type="checkbox" name="intereses" value="Diseño de sonrisa"><span>Diseño de sonrisa</span></label>
+            <label><input type="checkbox" name="intereses" value="Análisis de modelos"><span>Análisis de modelos</span></label>
+            <label><input type="checkbox" name="intereses" value="Tomografía CBCT"><span>Tomografía CBCT</span></label>
+            <label><input type="checkbox" name="intereses" value="Que me hagan el informe"><span>Que me hagan el informe</span></label>
+          </div>
+        </div>
+        <div class="trampa" aria-hidden="true"><label for="sitio">No llenar</label><input type="text" id="sitio" name="sitio" tabindex="-1" autocomplete="off"></div>
+        <div class="error" id="error" role="alert"></div>
+        <button class="btn" type="submit" id="enviar">Apartar mi lugar</button>
+        <p class="fino">Te avisamos por WhatsApp o por correo. No compartimos tus datos.</p>
+      </form>
+
+      <div class="listo" role="status">
+        <div class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
+        <h2 id="listo-titulo">¡Ya estás en la lista!</h2>
+        <p>Cuando se abra tu lugar te escribimos por WhatsApp para instalarte el programa en línea.</p>
+        <button type="button" class="compartir" id="compartir">Compartir con un colega</button>
+      </div>
+    </div>
+
+    <div class="ventajas">
+      <div class="ventaja">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+        <div><b>Entras antes</b><span>Los de la lista reciben su invitación primero.</span></div>
+      </div>
+      <div class="ventaja">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <div><b>Precio beta congelado</b><span>Si entras en la beta, conservas ese precio mientras renueves.</span></div>
+      </div>
+      <div class="ventaja">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div><b>Te lo instalamos en línea</b><span>En unos 15 minutos, con soporte por WhatsApp.</span></div>
+      </div>
+      <div class="ventaja">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z"/></svg></div>
+        <div><b>Tu opinión cuenta</b><span>Lo que nos pidas en la beta entra en las siguientes versiones.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h3>Lo que vas a poder hacer</h3>
+    <p class="lead">Hecho por una ortodoncista, en español y para tu computadora.</p>
+    <div class="modulos">
+      <article class="mod">
+        <figure><img src="../modulos/ceph.jpg" alt="Cráneo lateral con trazado cefalométrico" loading="lazy"></figure>
+        <div class="txt"><h4>Cefalometría 2D</h4><p>La IA propone los puntos y tú los ajustas. Steiner, Roth-Jarabak, Ricketts y McNamara.</p></div>
+      </article>
+      <article class="mod">
+        <figure><img src="../modulos/facial.jpg" alt="Cara 3D con las líneas del análisis facial" loading="lazy"></figure>
+        <div class="txt"><h4>Análisis facial</h4><p>Tercios, quintos, perfil y sonrisa sobre las fotos clínicas, con cara 3D opcional.</p></div>
+      </article>
+      <article class="mod">
+        <figure><img src="../modulos/modelos.jpg" alt="Modelos dentales 3D a color" loading="lazy"></figure>
+        <div class="txt"><h4>Análisis de modelos</h4><p>Overjet, overbite, contactos, Korkhaus, Bolton y Moyers, con informe PDF.</p></div>
+      </article>
+    </div>
+    <p class="mas"><span>+ Otros módulos próximamente</span></p>
+  </section>
+
+  <footer>
+    <div class="priv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Las fotos de tus pacientes nunca salen de tu computadora</div>
+    <div>3D OrthoLab Studio</div>
+  </footer>
+</div>
+
+<script>
+// URL /exec del Apps Script «Lista de espera 3D OrthoLab» (tools/lista_espera.gs). Vacío = el botón dice «Muy pronto».
+var URL_LISTA = "https://script.google.com/macros/s/AKfycbw5hSimMcd8W-BXRKF_nFjxGikIkSH5ft7qgVRu3SmGMd6JFuI4f6ycxN-i4fK0IOCSXQ/exec";
+
+(function(){
+  var forma = document.getElementById("forma"), btn = document.getElementById("enviar"), err = document.getElementById("error");
+  if (!URL_LISTA) { btn.disabled = true; btn.textContent = "Muy pronto"; }
+
+  function origen(){
+    try {
+      var de = new URLSearchParams(location.search).get("de");
+      if (de) return de.slice(0, 40);
+      return document.referrer ? new URL(document.referrer).hostname : "directo";
+    } catch(e) { return ""; }
+  }
+  function falla(msg, campo){
+    err.textContent = msg; err.classList.add("si");
+    if (campo) document.getElementById(campo).focus();
+  }
+
+  forma.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (!URL_LISTA) return;
+    err.classList.remove("si");
+    var nombre = forma.nombre.value.trim();
+    var wa = forma.whatsapp.value.replace(/\D/g, "");
+    if (nombre.length < 3) return falla("Escribe tu nombre.", "nombre");
+    if (wa.length < 10 || wa.length > 15) return falla("Revisa tu WhatsApp: 10 dígitos, o con la lada de tu país si no estás en México.", "whatsapp");
+    var correo = forma.correo.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) return falla("Revisa tu correo.", "correo");
+    var datos = {
+      nombre: nombre, whatsapp: wa, correo: correo, ciudad: forma.ciudad.value.trim(), perfil: forma.perfil.value,
+      computadora: forma.computadora.value, sitio: forma.sitio.value, origen: origen(),
+      intereses: Array.prototype.map.call(forma.querySelectorAll("input[name=intereses]:checked"), function(c){ return c.value; }).join(", ")
+    };
+    btn.disabled = true; btn.textContent = "Guardando…";
+    fetch(URL_LISTA, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(datos) })
+      .then(function(r){ return r.json(); })
+      .then(function(r){
+        if (!r.ok) throw new Error(r.error || "");
+        var primer = nombre.split(" ").slice(0, 2).join(" ");
+        document.getElementById("listo-titulo").textContent = "¡Listo, " + primer + "! Ya estás en la lista";
+        document.getElementById("tarjeta").classList.add("hecho");
+      })
+      .catch(function(e){
+        btn.disabled = false; btn.textContent = "Apartar mi lugar";
+        falla((e && e.message) || "No se pudo guardar. Revisa tu internet e intenta de nuevo.");
+      });
+  });
+
+  document.getElementById("compartir").onclick = function(){
+    var url = location.origin + location.pathname;
+    var texto = "Mira, es 3D OrthoLab Studio, un programa de diagnóstico para ortodoncia. Apúntate a la lista de espera: " + url;
+    if (navigator.share) { navigator.share({ title: "3D OrthoLab Studio", text: texto }).catch(function(){}); return; }
+    location.href = "https://wa.me/?text=" + encodeURIComponent(texto);
+  };
+})();
+</script>
+</body>
+</html>
