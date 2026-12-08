@@ -7,9 +7,17 @@
    "url": "https://raw.githubusercontent.com/miriamlastra93/3d-ortholab-actualizaciones/main/escaneos-1.11.1.zip",
    "sha256": "337415a8e3be330116e307275f5a5c2017f011a15e009f0b92c50b593f999ea1",
    "notas": "Líneas mesiodistales correctas cuando falta un premolar; puntos de Bolton más fáciles de mover; líneas de Korkhaus, Spee y overjet/overbite pegadas a los dientes; botones de vista reordenados; informe con resumen «Lo más importante» e interpretación de cada análisis."
+  },
+  "fotos-rapidas": {
+   "version": "1.0.0",
+   "min_app": "1.7.0",
+   "nombre": "Arreglo: fotos sin espera",
+   "url": "https://raw.githubusercontent.com/miriamlastra93/3d-ortholab-actualizaciones/main/fotos-rapidas-1.0.0.zip",
+   "sha256": "1ee7b01a2cde616141224c06e7bd75f10a0f081c968eadafdf5f6673fa4532c2",
+   "notas": "La app ya no se queda detenida al preparar las fotos: lo que necesita para recortarlas se baja una sola vez, aparte, y abajo a la derecha se ve cuánto falta."
   }
  },
- "fecha": "2026-12-07",
+ "fecha": "2026-12-08",
  "app": {
   "version": "1.7.1",
   "url": "https://drive.usercontent.google.com/download?id=1vKVH44jy_XX2AWiT03dsd9TIoDYUqMnH&export=download&confirm=t",
