@@ -89,6 +89,7 @@ section > p.lead{color:var(--muted);margin-bottom:18px}
 .paso{background:var(--card);border-radius:20px;padding:22px;box-shadow:var(--shadow);counter-increment:p}
 .paso::before{content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:12px;
   background:var(--brand-soft);color:var(--brand-ink);font-family:Sora,sans-serif;font-weight:800;margin-bottom:12px}
+.paso .btn.agenda{margin-top:14px;color:#fff;text-decoration:none}
 .paso h4{font-family:Sora,sans-serif;font-weight:700;font-size:18px;color:var(--navy);margin-bottom:6px}
 .paso p{font-size:16px;color:var(--ink)}
 .paso p + p{margin-top:8px}
@@ -470,22 +471,23 @@ footer .priv svg{width:18px;height:18px;stroke:var(--brand);fill:none;stroke-wid
 
   <section>
     <h3>Cómo instalarlo</h3>
-    <p class="lead">Nosotros te lo dejamos instalado y activado en línea, en unos 15 minutos. Solo necesitas internet y AnyDesk, un programa gratis para que veamos tu pantalla.</p>
+    <p class="lead">Te lo dejamos instalado y activado en línea, en unos 20 minutos. Solo necesitas internet y AnyDesk, un programa gratuito que nos permite ver tu pantalla.</p>
 
     <div class="pasos">
       <div class="paso">
-        <h4>Descarga AnyDesk</h4>
-        <p>Es gratis, en <a href="https://anydesk.com/es" target="_blank" rel="noopener">anydesk.com/es</a>. Descárgalo y ábrelo.</p>
-        <p>En Mac, la primera vez te pide permiso de <kbd>Grabación de pantalla</kbd> y <kbd>Accesibilidad</kbd>: actívalos.</p>
+        <h4>Agenda tu instalación</h4>
+        <p>Elige el día y la hora que te acomoden. La confirmación te llega por correo.</p>
+        <a class="btn agenda" id="btn-agenda" href="#">Agendar mi instalación</a>
       </div>
       <div class="paso">
-        <h4>Mándanos tu número</h4>
-        <p>AnyDesk te muestra un número de 9 o 10 cifras, «Tu dirección». Mándanoslo por WhatsApp y quedamos en una hora.</p>
+        <h4>Prepara tu computadora</h4>
+        <p>Antes de la cita, descarga AnyDesk en <a href="https://anydesk.com/es" target="_blank" rel="noopener">anydesk.com/es</a> y ábrelo.</p>
+        <p>En Mac, activa los permisos que te pide: <kbd>Grabación de pantalla</kbd> y <kbd>Accesibilidad</kbd>.</p>
       </div>
       <div class="paso">
-        <h4>Acepta y listo</h4>
-        <p>Cuando nos conectemos, toca <kbd>Aceptar</kbd> en AnyDesk. Nosotros descargamos, instalamos y activamos 3D OrthoLab Studio en tu computadora.</p>
-        <p>Al terminar, ya lo tienes en tu escritorio, listo para tu primer paciente.</p>
+        <h4>Conéctate con nosotros</h4>
+        <p>A la hora de la cita, envíanos por WhatsApp al <b class="wa-num">999 699 9797</b> el número que aparece en AnyDesk y acepta la conexión.</p>
+        <p>Instalamos y activamos 3D OrthoLab Studio. Al terminar, queda listo en tu escritorio.</p>
       </div>
     </div>
 
@@ -510,8 +512,8 @@ footer .priv svg{width:18px;height:18px;stroke:var(--brand);fill:none;stroke-wid
       </div>
       <div class="paso">
         <h4>Activa</h4>
-        <p>Abre 3D OrthoLab Studio desde el ícono del escritorio. Te muestra el código de tu equipo: toca <kbd>Copiar código</kbd> y envíanoslo por WhatsApp.</p>
-        <p>Te respondemos con tu clave: la pegas en esa misma ventana y listo.</p>
+        <p>Abre 3D OrthoLab Studio desde el ícono del escritorio. Toca <kbd>Solicitar activación</kbd> y escribe tu nombre: en cuanto la aprobemos, el programa se activa solo.</p>
+        <p>¿Algo falló? Toca <kbd>Copiar código</kbd> y envíanoslo por WhatsApp al 999 699 9797; te respondemos con tu clave.</p>
       </div>
     </div>
 
@@ -527,8 +529,8 @@ footer .priv svg{width:18px;height:18px;stroke:var(--brand);fill:none;stroke-wid
       </div>
       <div class="paso">
         <h4>Activa</h4>
-        <p>Abre 3D OrthoLab Studio desde Aplicaciones. Te muestra el código de tu equipo: toca <kbd>Copiar código</kbd> y envíanoslo por WhatsApp.</p>
-        <p>Te respondemos con tu clave: la pegas en esa misma ventana y listo.</p>
+        <p>Abre 3D OrthoLab Studio desde Aplicaciones. Toca <kbd>Solicitar activación</kbd> y escribe tu nombre: en cuanto la aprobemos, el programa se activa solo.</p>
+        <p>¿Algo falló? Toca <kbd>Copiar código</kbd> y envíanoslo por WhatsApp al 999 699 9797; te respondemos con tu clave.</p>
       </div>
     </div>
       </div>
@@ -563,7 +565,7 @@ footer .priv svg{width:18px;height:18px;stroke:var(--brand);fill:none;stroke-wid
     </details>
     <details>
       <summary>No pude instalarlo, ¿me pueden ayudar?</summary>
-      <div class="det"><p>Claro. Descarga <a href="https://anydesk.com/es" target="_blank" rel="noopener">AnyDesk</a> (es gratis), envíanos por WhatsApp tu número de AnyDesk y te lo dejamos funcionando en línea, aunque ya hayas empezado tú.</p>
+      <div class="det"><p>Claro. <a href="#" class="link-agenda">Agenda tu instalación</a> y te lo dejamos funcionando en línea con AnyDesk, aunque ya hayas empezado tú.</p>
       <p>En Mac, la primera vez AnyDesk te pide permiso de «Grabación de pantalla» y «Accesibilidad».</p></div>
     </details>
     <details>
@@ -730,5 +732,17 @@ var URL_REGISTRO = "https://script.google.com/macros/s/AKfycbw5hSimMcd8W-BXRKF_n
 })();
 </script>
 <script src="milo.js"></script>
+<script>
+// Agenda de instalación y activación (Calendly, conectado al Google Calendar de 3D OrthoLab). Vacío = abre WhatsApp.
+var AGENDA = "https://calendly.com/miriam-lastra93/instalacion";
+(function(){
+  var n = WHATSAPP.replace(/\D/g, ""); if (n.length === 10) n = "52" + n;
+  var url = AGENDA || (n ? "https://wa.me/" + n + "?text=" + encodeURIComponent("Hola, quiero agendar la instalación de 3D OrthoLab Studio.") : "");
+  document.querySelectorAll("#btn-agenda, .link-agenda").forEach(function(a){
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    else if (a.id) { a.classList.add("off"); a.textContent = "Muy pronto"; }
+  });
+})();
+</script>
 </body>
 </html>
