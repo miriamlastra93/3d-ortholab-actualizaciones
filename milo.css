@@ -1,0 +1,49 @@
+/* Milo, el asistente de soporte de 3D OrthoLab Studio (respuestas dentro de la página, sin servidor) */
+.milo-btn{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px;border:0;background:none;
+  cursor:pointer;padding:0;font:inherit}
+.milo-btn img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--brand);
+  box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 6px rgba(25,149,173,.18);background:#2a2e37}
+.milo-burbuja{background:var(--card);color:var(--ink);border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:15px;
+  box-shadow:var(--shadow);max-width:220px;text-align:left;line-height:1.35}
+.milo-burbuja b{color:var(--brand-ink)}
+.milo-btn.abierto .milo-burbuja{display:none}
+.milo-punto{position:absolute;right:2px;bottom:4px;width:14px;height:14px;border-radius:50%;background:#2ecc71;border:2px solid var(--card)}
+.milo-panel{position:fixed;right:20px;bottom:100px;z-index:51;width:380px;max-width:calc(100vw - 32px);height:560px;
+  max-height:calc(100vh - 130px);background:var(--card);border-radius:20px;box-shadow:0 24px 60px rgba(10,30,40,.3);
+  display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.milo-panel.abierto{display:flex}
+.milo-cab{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,#1995ad,#127d93 60%,#2c3e5c);color:#fff}
+.milo-cab img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.7)}
+.milo-cab .n{font-family:Sora,sans-serif;font-weight:700;font-size:16px;line-height:1.1}
+.milo-cab .s{font-size:13px;opacity:.9}
+.milo-cab button{margin-left:auto;background:rgba(255,255,255,.15);border:0;color:#fff;width:32px;height:32px;border-radius:10px;
+  font-size:20px;line-height:1;cursor:pointer}
+.milo-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.milo-m{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45;white-space:pre-line}
+.milo-m.bot{background:var(--card);color:var(--ink);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.milo-m.yo{background:var(--brand);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.milo-m.bot b{color:var(--brand-ink)}
+.milo-m.bot ol{margin:6px 0 0 18px;padding:0;white-space:normal}
+.milo-m.bot li{margin:3px 0}
+.milo-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 4px;background:var(--card);border-top:1px solid var(--line);
+  max-height:96px;overflow-y:auto;flex:none}
+.milo-chips button{font:inherit;font-size:13.5px;border:1px solid var(--brand);color:var(--brand-ink);background:var(--brand-soft);
+  border-radius:999px;padding:5px 11px;cursor:pointer}
+.milo-chips button:hover{filter:brightness(1.05)}
+.milo-form{display:flex;gap:8px;padding:10px 14px 14px;background:var(--card)}
+.milo-form input{flex:1;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);min-width:0}
+.milo-form button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:0 14px;background:var(--brand);color:#fff;cursor:pointer}
+.milo-wa{display:inline-block;margin-top:8px;background:#25d366;color:#fff!important;text-decoration:none;font-weight:700;
+  padding:7px 12px;border-radius:10px}
+.milo-escribe{align-self:flex-start;color:var(--muted);font-size:13px;padding:2px 6px}
+@media (max-width:760px){
+  .milo-btn{right:14px;bottom:14px}
+  .milo-btn img{width:56px;height:56px}
+  .milo-burbuja{max-width:170px;font-size:14px}
+  .milo-panel{right:8px;left:8px;width:auto;max-width:none;bottom:84px;height:auto;top:70px;max-height:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .milo-btn img{animation:milo-latido 2.6s ease-in-out 3}
+  @keyframes milo-latido{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+}
