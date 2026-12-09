@@ -149,6 +149,27 @@ section > p.lead{color:var(--muted);margin-bottom:18px}
 .abono.primero s{color:var(--muted);font-weight:400}
 .abono .btn.mini{margin:0 0 0 auto;flex:none;width:auto;padding:10px 18px;font-size:15px;border-radius:12px}
 #informe[data-moneda="usd"] .solo-mxn,#informe[data-moneda="mxn"] .solo-usd{display:none}
+/* registro antes de descargar */
+#registro{border:0;padding:0;background:transparent;max-width:min(480px,calc(100vw - 28px));width:100%;margin:auto;color:var(--ink)}
+#registro::backdrop{background:rgba(4,10,14,.72);backdrop-filter:blur(3px)}
+#registro form{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:26px 26px 22px;position:relative}
+#registro h3{font-family:Sora,sans-serif;font-weight:800;font-size:23px;color:var(--navy);margin:0 30px 4px 0}
+#registro .lead{color:var(--muted);font-size:16px;margin-bottom:16px}
+#registro label{display:block;font-family:Sora,sans-serif;font-weight:600;font-size:14px;color:var(--navy);margin:12px 0 6px}
+#registro input,#registro select{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);
+  border-radius:12px;padding:11px 13px}
+#registro input:focus,#registro select:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+#registro select{appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+#registro .btn{margin-top:20px;width:100%;border:0;cursor:pointer;font:inherit}
+#registro .btn[disabled]{opacity:.6;cursor:wait}
+#registro .cerrar{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--brand-soft);
+  color:var(--brand-ink);font-size:22px;line-height:1;cursor:pointer}
+#registro .error{display:none;margin-top:12px;color:var(--warn);font-weight:600}
+#registro .error.si{display:block}
+#registro .priv{margin-top:12px;font-size:14px;color:var(--muted);text-align:center}
+#registro .trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media (max-width:720px){.abono{flex-wrap:wrap}.abono .btn.mini{margin:6px 0 0;width:100%}}
 #precio[data-moneda="usd"] .solo-mxn,#precio[data-moneda="mxn"] .solo-usd{display:none}
 .oferta{display:inline-block;margin-left:8px;text-decoration:none;color:#fff;background:#f2a541;border-color:#f2a541}
@@ -196,6 +217,32 @@ footer .priv svg{width:18px;height:18px;stroke:var(--brand);fill:none;stroke-wid
 </style>
 </head>
 <body>
+<dialog id="registro" aria-labelledby="registro-titulo">
+  <form id="forma-registro" novalidate>
+    <button type="button" class="cerrar" id="registro-cerrar" aria-label="Cerrar">×</button>
+    <h3 id="registro-titulo">Antes de descargar</h3>
+    <p class="lead">Déjanos tus datos para darte soporte y avisarte de las mejoras.</p>
+    <label for="r-nombre">Nombre</label>
+    <input type="text" id="r-nombre" name="nombre" autocomplete="name" required>
+    <label for="r-correo">Correo</label>
+    <input type="email" id="r-correo" name="correo" autocomplete="email" inputmode="email" required>
+    <label for="r-whatsapp">Teléfono (WhatsApp)</label>
+    <input type="tel" id="r-whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" required>
+    <label for="r-perfil">Especialidad</label>
+    <select id="r-perfil" name="perfil" required>
+      <option value="">Elige una opción</option>
+      <option>Ortodoncista</option>
+      <option>Odontólogo general</option>
+      <option>Otra especialidad</option>
+      <option>Estudiante de posgrado</option>
+      <option>Laboratorio dental</option>
+    </select>
+    <input class="trampa" type="text" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="error" id="registro-error" role="alert"></div>
+    <button type="submit" class="btn" id="registro-enviar">Descargar</button>
+    <p class="priv">Solo los usamos para el programa. No los compartimos.</p>
+  </form>
+</dialog>
 <div class="franja" aria-hidden="true"></div>
 <div class="wrap">
   <header>
@@ -638,6 +685,59 @@ var DESCARGAS = {
     try { navigator.clipboard.writeText(url).then(ok, function(){ prompt("Copia el enlace:", url); }); }
     catch(e){ prompt("Copia el enlace:", url); }
   };
+})();
+</script>
+<script>
+// Antes de descargar se registran: nombre, correo, WhatsApp y especialidad. Van a la hoja de la lista de espera
+// (columna «origen»: descarga-windows / descarga-mac). En el mismo navegador solo se pide una vez.
+var URL_REGISTRO = "https://script.google.com/macros/s/AKfycbw5hSimMcd8W-BXRKF_nFjxGikIkSH5ft7qgVRu3SmGMd6JFuI4f6ycxN-i4fK0IOCSXQ/exec";
+(function(){
+  var dlg = document.getElementById("registro"), forma = document.getElementById("forma-registro");
+  var btn = document.getElementById("registro-enviar"), err = document.getElementById("registro-error"), so = null;
+  function yaRegistrado(){ try { return localStorage.getItem("ols-registro") === "1"; } catch(e) { return false; } }
+  function falla(msg, campo){ err.textContent = msg; err.classList.add("si"); if (campo) document.getElementById(campo).focus(); }
+  function bajar(){ location.href = DESCARGAS[so]; }
+
+  ["windows","mac"].forEach(function(s){
+    document.getElementById("btn-" + s).addEventListener("click", function(ev){
+      if (!DESCARGAS[s] || yaRegistrado() || !URL_REGISTRO) return;  // ya registrado: baja directo
+      ev.preventDefault();
+      so = s;
+      btn.textContent = "Descargar para " + (s === "mac" ? "Mac" : "Windows");
+      err.classList.remove("si");
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+      document.getElementById("r-nombre").focus();
+    });
+  });
+  document.getElementById("registro-cerrar").onclick = function(){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); };
+
+  forma.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    err.classList.remove("si");
+    var nombre = forma.nombre.value.trim(), correo = forma.correo.value.trim().toLowerCase();
+    var wa = forma.whatsapp.value.replace(/\D/g, "");
+    if (nombre.length < 3) return falla("Escribe tu nombre.", "r-nombre");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) return falla("Revisa tu correo.", "r-correo");
+    if (wa.length < 10 || wa.length > 15) return falla("Revisa tu teléfono: 10 dígitos, o con la lada de tu país si no estás en México.", "r-whatsapp");
+    if (!forma.perfil.value) return falla("Elige tu especialidad.", "r-perfil");
+    var datos = { nombre: nombre, whatsapp: wa, correo: correo, perfil: forma.perfil.value, sitio: forma.sitio.value,
+                  computadora: so === "mac" ? "Mac" : "Windows", origen: "descarga-" + so };
+    var texto = btn.textContent;
+    btn.disabled = true; btn.textContent = "Guardando…";
+    fetch(URL_REGISTRO, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(datos) })
+      .then(function(r){ return r.json(); })
+      .then(function(r){
+        if (!r.ok) throw new Error(r.error || "");
+        try { localStorage.setItem("ols-registro", "1"); } catch(e) {}
+        btn.textContent = "¡Gracias! Tu descarga empieza…";
+        bajar();
+        setTimeout(function(){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); btn.disabled = false; btn.textContent = texto; }, 2500);
+      })
+      .catch(function(e){
+        btn.disabled = false; btn.textContent = texto;
+        falla((e && e.message) || "No se pudo guardar. Revisa tu internet e intenta de nuevo.");
+      });
+  });
 })();
 </script>
 </body>
