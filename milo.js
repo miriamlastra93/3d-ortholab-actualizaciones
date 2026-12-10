@@ -53,7 +53,7 @@
          "<li>Lo revisamos y te respondemos.</li></ol>" },
     { id: "instalacion", chip: "Que me lo instalen", claves: ["anydesk", "remoto", "ayuda", "instalen", "instalan", "distancia", "cita", "agendar"],
       r: "Te lo dejamos <b>instalado y activado en línea</b>, en unos 20 minutos:<ol>" +
-         "<li>Elige día y hora en <a href=\"https://calendly.com/miriam-lastra93/instalacion\" target=\"_blank\" rel=\"noopener\"><b>Agendar mi instalación</b></a>.</li>" +
+         "<li>Elige día y hora en <a href=\"https://calendly.com/3d-ortholab/instalacion\" target=\"_blank\" rel=\"noopener\"><b>Agendar mi instalación</b></a>.</li>" +
          "<li>Antes de la cita, descarga <b>AnyDesk</b> (gratis) en anydesk.com/es y ábrelo. En Mac, activa los permisos de <b>Grabación de pantalla</b> y <b>Accesibilidad</b>.</li>" +
          "<li>A la hora de la cita, envíanos por WhatsApp el número que aparece en AnyDesk y acepta la conexión.</li></ol>" }
   ];

@@ -734,7 +734,7 @@ var URL_REGISTRO = "https://script.google.com/macros/s/AKfycbw5hSimMcd8W-BXRKF_n
 <script src="milo.js"></script>
 <script>
 // Agenda de instalación y activación (Calendly, conectado al Google Calendar de 3D OrthoLab). Vacío = abre WhatsApp.
-var AGENDA = "https://calendly.com/miriam-lastra93/instalacion";
+var AGENDA = "https://calendly.com/3d-ortholab/instalacion";
 (function(){
   var n = WHATSAPP.replace(/\D/g, ""); if (n.length === 10) n = "52" + n;
   var url = AGENDA || (n ? "https://wa.me/" + n + "?text=" + encodeURIComponent("Hola, quiero agendar la instalación de 3D OrthoLab Studio.") : "");
